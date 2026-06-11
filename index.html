@@ -5,16 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Pack Aprende en Casa — Actividades listas para niños con TEA</title>
 <meta name="description" content="Clases y actividades listas para imprimir y usar hoy mismo en casa. Material claro, paso a paso, para acompañar el aprendizaje de niños con TEA.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23FFC93C' stroke='%23181321' stroke-width='4'/><text x='32' y='46' font-size='36' text-anchor='middle' font-family='serif'>★</text></svg>">
 
 <!-- ============================================================
      FUENTES
 ============================================================ -->
+<!-- LCP preload -->
+<link rel="preload" as="image" href="img/mockup.webp" type="image/webp">
+<!-- Fonts: non-render-blocking -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Ranchers&family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Ranchers&family=Fredoka:wght@600;700&family=Nunito:wght@600;700;800&display=swap">
+<link href="https://fonts.googleapis.com/css2?family=Ranchers&family=Fredoka:wght@600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Ranchers&family=Fredoka:wght@600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet"></noscript>
 
 <!-- ============================================================
-     META PIXEL  (ID: 1454738093000538)
+     META PIXEL  (ID: 1007881261778385)
      Eventos: PageView (auto), ViewContent (load), InitiateCheckout (clic CTA)
 ============================================================ -->
 <script>
@@ -26,11 +32,11 @@ n.queue=[];t=b.createElement(e);t.async=!0;
 t.src=v;s=b.getElementsByTagName(e)[0];
 s.parentNode.insertBefore(t,s)}(window, document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '1454738093000538');
+fbq('init', '1007881261778385');
 fbq('track', 'PageView');
 </script>
 <noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=1454738093000538&ev=PageView&noscript=1"/></noscript>
+src="https://www.facebook.com/tr?id=1007881261778385&ev=PageView&noscript=1"/></noscript>
 
 <!-- ============================================================
      UTMIFY  (pixel "ulysses": 6a1240b1880502db2f2dc381)
@@ -101,6 +107,8 @@ a{color:inherit;text-decoration:none}
 .btn.yellow{background:var(--yellow);color:var(--ink)}
 .btn.coral{background:var(--coral);color:#fff}
 .btn.blue{background:var(--blue);color:#fff}
+.btn.green{background:#27AE60;color:#fff}
+.btn-next{background:var(--yellow);color:var(--ink);border-color:var(--ink)}
 .btn .arrow{transition:transform .2s}
 .btn:hover .arrow{transform:translateX(4px)}
 
@@ -137,7 +145,7 @@ header{
 .hero{position:relative;padding:64px 0 70px;overflow:hidden}
 .hero .wrap{position:relative;z-index:2;text-align:center}
 .hero h1{
-  font-size:clamp(3.4rem,13vw,8.2rem);margin:22px 0 8px;
+  font-size:clamp(2rem,6.5vw,4.2rem);margin:22px 0 8px;
 }
 .hero h1 .hl{
   display:inline-block;color:#fff;background:var(--coral);
@@ -203,7 +211,7 @@ section.block{border-bottom:var(--b-thick);padding:70px 0}
 @media(min-width:760px){.cmp{grid-template-columns:1fr 1fr}}
 .cmp-side{padding:32px 26px}
 .cmp-old{background:var(--ink);color:#cdbfe0}
-.cmp-new{background:var(--mint);color:var(--ink);border-top:var(--b)}
+.cmp-new{background:#27AE60;color:#fff;border-top:var(--b)}
 @media(min-width:760px){.cmp-new{border-top:none;border-left:var(--b)}}
 .cmp h3{font-family:'Ranchers',cursive;font-weight:400;font-size:2rem;margin-bottom:18px}
 .cmp-old h3{color:#fff}
@@ -285,20 +293,40 @@ footer{background:var(--ink);color:#c9bfe0;padding:48px 0 30px;font-size:.85rem;
 .disclaimer{margin-top:26px;padding-top:22px;border-top:2px solid rgba(255,255,255,.15);
   font-size:.78rem;opacity:.8;line-height:1.6}
 
-/* ---------- COOKIE BANNER ---------- */
-#cookie{position:fixed;left:14px;right:14px;bottom:14px;z-index:90;max-width:520px;margin:0 auto;
-  background:#fff;border:var(--b);border-radius:14px;box-shadow:var(--shadow);padding:18px;
-  display:none;font-size:.85rem;font-weight:700}
-#cookie.show{display:block}
-#cookie .cta-row{display:flex;gap:10px;margin-top:12px}
-#cookie button{flex:1;font-family:'Fredoka',sans-serif;font-weight:700;border:var(--b);
-  border-radius:10px;padding:10px;cursor:pointer;text-transform:uppercase;font-size:.78rem;letter-spacing:.05em}
-#ck-yes{background:var(--mint)}#ck-no{background:#fff}
 
-/* ---------- reveal animation ---------- */
-.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease, transform .6s ease}
-.reveal.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+/* ---------- reveal animations ---------- */
+.reveal,.reveal-l,.reveal-r,.reveal-s{opacity:0;transition:opacity .65s cubic-bezier(.22,1,.36,1), transform .65s cubic-bezier(.22,1,.36,1)}
+.reveal{transform:translateY(32px)}
+.reveal-l{transform:translateX(-48px)}
+.reveal-r{transform:translateX(48px)}
+.reveal-s{transform:scale(.9)}
+.reveal.in,.reveal-l.in,.reveal-r.in,.reveal-s.in{opacity:1;transform:none}
+
+/* stagger children */
+.reveal-stagger > *{opacity:0;transform:translateY(28px);transition:opacity .55s cubic-bezier(.22,1,.36,1), transform .55s cubic-bezier(.22,1,.36,1)}
+.reveal-stagger.in > *:nth-child(1){transition-delay:.05s}
+.reveal-stagger.in > *:nth-child(2){transition-delay:.15s}
+.reveal-stagger.in > *:nth-child(3){transition-delay:.25s}
+.reveal-stagger.in > *:nth-child(4){transition-delay:.35s}
+.reveal-stagger.in > *:nth-child(5){transition-delay:.45s}
+.reveal-stagger.in > *:nth-child(6){transition-delay:.55s}
+.reveal-stagger.in > *{opacity:1;transform:none}
+
+/* hover aprimorado nos cards */
+.t-card{transition:transform .18s ease, box-shadow .18s ease}
+.t-card:hover{transform:translateY(-6px) rotate(0deg)!important;box-shadow:var(--shadow-lg)}
+.inc{transition:transform .18s ease, box-shadow .18s ease}
+.inc:hover{transform:translateY(-6px)!important;box-shadow:var(--shadow-lg)}
+.area{transition:transform .18s ease, box-shadow .18s ease}
+.area:hover{transform:scale(1.08) rotate(0deg)!important;box-shadow:var(--shadow)}
+.faq{transition:box-shadow .18s ease}
+.faq:hover{box-shadow:var(--shadow)}
+.bono-card{transition:transform .18s ease, box-shadow .18s ease}
+.bono-card:hover{transform:translateY(-8px) rotate(0deg)!important;box-shadow:var(--shadow-lg)}
+
+@media(prefers-reduced-motion:reduce){
+  .reveal,.reveal-l,.reveal-r,.reveal-s,.reveal-stagger>*{opacity:1;transform:none;transition:none}
+}
 </style>
 </head>
 <body>
@@ -306,10 +334,9 @@ footer{background:var(--ink);color:#c9bfe0;padding:48px 0 30px;font-size:.85rem;
 <!-- ============ HEADER ============ -->
 <header>
   <div class="wrap nav">
-    <a href="#top" class="logo"><span class="mark">★</span> Aprende<span style="color:var(--coral)">TEA</span></a>
+    <a href="#top" class="logo"><span class="mark">★</span><span style="display:flex;flex-direction:column;line-height:1.1"> Aprende<span style="color:var(--coral)">TEA</span><span style="font-size:.55rem;letter-spacing:.18em;text-transform:uppercase;opacity:.55;font-family:'Nunito',sans-serif;font-weight:700;margin-left:2px">España</span></span></a>
     <div class="nav-right">
       <span class="sticker rot-l">❤ Recursos para familias</span>
-      <a href="#oferta" class="btn yellow js-cta" style="padding:11px 20px;font-size:.9rem">Quiero el pack</a>
     </div>
   </div>
 </header>
@@ -325,18 +352,25 @@ footer{background:var(--ink);color:#c9bfe0;padding:48px 0 30px;font-size:.85rem;
 
   <div class="wrap">
     <span class="sticker rot-r">✦ Hecho por y para familias</span>
-    <h1 class="display">En casa<br><span class="hl">sí se puede</span></h1>
+    <h1 class="display">+250 actividades para trabajar con tu peque con TEA —<br><span class="hl">listas para imprimir hoy</span></h1>
     <p class="sub">Clases y actividades <strong>listas para imprimir y usar hoy mismo</strong>. Pensadas para acompañar el aprendizaje de niños con TEA, paso a paso y sin complicarte.</p>
     <div class="price-line">
-      <a href="#oferta" class="btn coral js-cta">Quiero mi pack <span class="arrow">→</span></a>
-      <span class="price-pill">Hoy solo 7,99 €</span>
-      <span class="micro">Descarga inmediata · Pago seguro · Garantía de 7 días</span>
+      <picture>
+        <source srcset="img/mockup.webp" type="image/webp">
+        <img src="img/mockup.png" alt="Pack Aprende en Casa" width="680" height="453" fetchpriority="high" loading="eager" style="max-width:320px;width:90%;height:auto;margin-bottom:8px;border-radius:16px;filter:drop-shadow(0 8px 24px rgba(0,0,0,.18))">
+      </picture>
+      <a href="#relatos" class="btn btn-next">¿Quién ya lo usa? Ver opiniones <span class="arrow">↓</span></a>
     </div>
   </div>
 </section>
 
 <!-- ============ SOCIAL PROOF ============ -->
-<div class="proofbar">
+<div class="proofbar" id="relatos">
+  <div class="wrap" style="text-align:center;padding-bottom:8px">
+    <span class="sticker kicker rot-r" style="margin-bottom:12px">⭐ Opiniones reales</span>
+    <h2 class="sec-title reveal" style="color:#fff;margin-bottom:4px">Lo que dicen las familias</h2>
+    <p class="reveal" style="color:rgba(255,255,255,.8);font-weight:700;font-size:1rem;margin-bottom:28px">Más de 200 familias ya usan el pack en casa</p>
+  </div>
   <div class="wrap proof-grid reveal">
     <div class="t-card">
       <div class="t-stars">★★★★★</div>
@@ -358,84 +392,193 @@ footer{background:var(--ink);color:#c9bfe0;padding:48px 0 30px;font-size:.85rem;
       <p class="t-text">"Lo mejor que he comprado por este precio. Material de verdad y muy completo."</p>
       <div class="t-name"><span class="t-ava" style="background:var(--blue);color:#fff">S</span> Sara D.</div>
     </div>
+    <div style="text-align:center;margin-top:32px">
+      <a href="#material" class="btn btn-next">Mira lo que incluye el pack <span class="arrow">↓</span></a>
+    </div>
   </div>
 </div>
 
-<!-- ============ QUÉ INCLUYE ============ -->
-<section class="block bg-blue">
+<!-- ============ CARROSSEL ============ -->
+<section class="block bg-cream2" id="material">
   <div class="wrap">
-    <span class="sticker kicker rot-l">📦 Qué encuentras dentro</span>
-    <h2 class="sec-title" style="color:#fff">Todo en un solo pack</h2>
-    <p class="sec-lead" style="color:#fff">Material organizado y listo para usar. Sin buscar nada suelto por internet ni preparar actividades durante horas.</p>
-    <div class="include-grid reveal">
-      <div class="inc"><div class="ico" style="background:var(--yellow)">📝</div><h3>+150 fichas y actividades</h3><p>Listas para imprimir las veces que quieras, organizadas por áreas.</p></div>
-      <div class="inc"><div class="ico" style="background:var(--coral)">🖼️</div><h3>Rutinas visuales</h3><p>Pictogramas y agendas para estructurar el día y dar seguridad.</p></div>
-      <div class="inc"><div class="ico" style="background:var(--mint)">😊</div><h3>Juegos de emociones</h3><p>Dinámicas sencillas para trabajar la comunicación y los sentimientos.</p></div>
-      <div class="inc"><div class="ico" style="background:var(--purple)">📖</div><h3>Guía paso a paso</h3><p>Explicada en lenguaje claro, sin tecnicismos. Para empezar hoy mismo.</p></div>
-      <div class="inc"><div class="ico" style="background:var(--orange)">📊</div><h3>Plantillas de seguimiento</h3><p>Para ver el progreso poco a poco y celebrar cada avance.</p></div>
-      <div class="inc"><div class="ico" style="background:var(--blue)">♾️</div><h3>Acceso inmediato y para siempre</h3><p>Lo descargas al instante y es tuyo, sin caducidad ni cuotas.</p></div>
+    <span class="sticker kicker rot-l">💬 Familias reales</span>
+    <h2 class="sec-title reveal">Lo que vivieron otras familias<br>con el Pack AprendeTEA</h2>
+    <div class="carousel-wrap reveal-s">
+      <button class="car-btn car-prev" aria-label="Anterior">‹</button>
+      <div class="carousel-track-outer">
+        <div class="carousel-track" id="carTrack">
+          <div class="car-slide"><picture><source srcset="img/car2.webp" type="image/webp"><img src="img/car2.png" alt="Material TEA" width="1086" height="1448" loading="lazy"></picture></div>
+          <div class="car-slide"><picture><source srcset="img/car3.webp" type="image/webp"><img src="img/car3.png" alt="Material TEA" width="1086" height="1448" loading="lazy"></picture></div>
+          <div class="car-slide"><picture><source srcset="img/car7.webp" type="image/webp"><img src="img/car7.png" alt="Material TEA" width="1086" height="1448" loading="lazy"></picture></div>
+          <div class="car-slide"><picture><source srcset="img/73b0325d-ed5f-4461-9d5c-3d2872a7f38e.webp" type="image/webp"><img src="img/73b0325d-ed5f-4461-9d5c-3d2872a7f38e.png" alt="Material TEA" width="1086" height="1448" loading="lazy"></picture></div>
+          <div class="car-slide"><picture><source srcset="img/585f10f3-56f3-4d73-9a53-d7c85a3aaf04.webp" type="image/webp"><img src="img/585f10f3-56f3-4d73-9a53-d7c85a3aaf04.png" alt="Material TEA" width="1122" height="1402" loading="lazy"></picture></div>
+          <div class="car-slide"><picture><source srcset="img/e815657d-f4d6-48ad-9599-2cc5be9a5fb4.webp" type="image/webp"><img src="img/e815657d-f4d6-48ad-9599-2cc5be9a5fb4.png" alt="Material TEA" width="1086" height="1448" loading="lazy"></picture></div>
+          <div class="car-slide"><picture><source srcset="img/fd4efe01-c973-4af3-8f71-96c22598b421.webp" type="image/webp"><img src="img/fd4efe01-c973-4af3-8f71-96c22598b421.png" alt="Material TEA" width="1086" height="1448" loading="lazy"></picture></div>
+        </div>
+      </div>
+      <button class="car-btn car-next" aria-label="Siguiente">›</button>
+    </div>
+    <div class="car-dots" id="carDots"></div>
+    <div style="text-align:center;margin-top:32px">
+      <a href="#stats" class="btn btn-next">¿Qué conseguiréis juntos? <span class="arrow">↓</span></a>
     </div>
   </div>
 </section>
 
-<!-- ============ COMPARACIÓN ============ -->
-<section class="block bg-cream2">
+<style>
+.carousel-wrap{position:relative;display:flex;align-items:center;gap:12px;margin-top:20px}
+.carousel-track-outer{overflow:hidden;flex:1;border:var(--b);border-radius:16px;box-shadow:var(--shadow)}
+.carousel-track{display:flex;transition:transform .35s ease}
+.car-slide{min-width:calc(100%/3);padding:6px}
+@media(max-width:720px){.car-slide{min-width:100%}}
+@media(min-width:721px) and (max-width:1023px){.car-slide{min-width:50%}}
+.car-slide img{width:100%;height:220px;object-fit:cover;border-radius:12px;border:3px solid var(--ink);display:block}
+.car-btn{flex-shrink:0;width:48px;height:48px;border:var(--b);border-radius:12px;
+  background:#fff;box-shadow:var(--shadow-sm);font-size:1.8rem;line-height:1;
+  cursor:pointer;display:grid;place-items:center;font-family:'Fredoka',sans-serif;font-weight:700;
+  transition:transform .12s,box-shadow .12s}
+.car-btn:hover{transform:translate(4px,4px);box-shadow:0 0 0 var(--ink)}
+.car-dots{display:flex;justify-content:center;gap:8px;margin-top:16px}
+.car-dot{width:12px;height:12px;border:3px solid var(--ink);border-radius:50%;
+  background:#fff;cursor:pointer;transition:background .2s}
+.car-dot.active{background:var(--ink)}
+</style>
+
+<script>
+(function(){
+  var track = document.getElementById('carTrack');
+  var dotsEl = document.getElementById('carDots');
+  var slides = track.querySelectorAll('.car-slide');
+  var perView = window.innerWidth < 721 ? 1 : window.innerWidth < 1024 ? 2 : 3;
+  var total = slides.length;
+  var idx = 0;
+  var dots = [];
+
+  function maxIdx(){ return total - perView; }
+  function go(n){
+    idx = Math.max(0, Math.min(n, maxIdx()));
+    track.style.transform = 'translateX(-' + (idx * (100/perView)) + '%)';
+    dots.forEach(function(d,i){ d.classList.toggle('active', i===idx); });
+  }
+
+  for(var i=0;i<=maxIdx();i++){
+    var d = document.createElement('button');
+    d.className='car-dot'+(i===0?' active':'');
+    (function(ii){d.onclick=function(){go(ii);};})(i);
+    dotsEl.appendChild(d);
+    dots.push(d);
+  }
+
+  document.querySelector('.car-prev').onclick=function(){go(idx-1);};
+  document.querySelector('.car-next').onclick=function(){go(idx+1);};
+})();
+</script>
+
+<!-- ============ STATS ============ -->
+<section class="block bg-blue" id="stats">
   <div class="wrap">
-    <span class="sticker kicker rot-r">⚖️ La diferencia</span>
-    <h2 class="sec-title">El antes y el después</h2>
-    <p class="sec-lead">Cambia las horas de búsqueda y la sensación de hacerlo sola por un camino claro y acompañado.</p>
-    <div class="cmp reveal">
-      <div class="cmp-side cmp-old">
-        <h3>Lo de siempre</h3>
-        <ul>
-          <li><span class="b">✕</span> Buscar actividades sueltas por internet durante horas.</li>
-          <li><span class="b">✕</span> Material caro o pensado solo para especialistas.</li>
-          <li><span class="b">✕</span> No saber muy bien por dónde empezar.</li>
-          <li><span class="b">✕</span> La sensación de estar haciéndolo todo sola.</li>
-        </ul>
+    <span class="sticker kicker rot-r">📦 Por dentro del kit</span>
+    <h2 class="sec-title" style="color:#fff">Todo lo que te llevas <span style="color:var(--yellow)">hoy mismo</span></h2>
+    <div class="stats-grid reveal-stagger">
+      <div class="stat-card" style="--sc:#FFC93C">
+        <div class="stat-ico" style="background:var(--yellow)">📝</div>
+        <div class="stat-num">+250</div>
+        <div class="stat-label">Páginas de contenido</div>
       </div>
-      <div class="cmp-side cmp-new">
-        <h3>Con el Pack</h3>
-        <ul>
-          <li><span class="b">✓</span> Todo organizado y listo en un único lugar.</li>
-          <li><span class="b">✓</span> Material claro, para usar sin ser experta.</li>
-          <li><span class="b">✓</span> Un camino paso a paso, marcado para ti.</li>
-          <li><span class="b">✓</span> Una guía que te acompaña en cada actividad.</li>
-        </ul>
+      <div class="stat-card" style="--sc:#22C9A8">
+        <div class="stat-ico" style="background:var(--mint)">🎮</div>
+        <div class="stat-num">30+</div>
+        <div class="stat-label">Dinámicas explicadas</div>
       </div>
+      <div class="stat-card" style="--sc:#FF5C7A">
+        <div class="stat-ico" style="background:var(--coral)">🖼️</div>
+        <div class="stat-num">48</div>
+        <div class="stat-label">Tarjetas ilustradas</div>
+      </div>
+      <div class="stat-card" style="--sc:#9B5DE5">
+        <div class="stat-ico" style="background:var(--purple)">🧩</div>
+        <div class="stat-num">10+</div>
+        <div class="stat-label">Juegos listos</div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:36px">
+      <a href="#como-funciona" class="btn btn-next">¿Cómo funciona? <span class="arrow">↓</span></a>
     </div>
   </div>
 </section>
+
+<style>
+.stats-grid{display:grid;gap:20px;grid-template-columns:repeat(2,1fr);margin-top:14px}
+@media(min-width:720px){.stats-grid{grid-template-columns:repeat(4,1fr)}}
+.stat-card{background:#fff;border:var(--b);border-radius:16px;padding:28px 20px;
+  text-align:center;box-shadow:var(--shadow);transition:transform .12s ease,box-shadow .12s ease}
+.stat-card:nth-child(odd){transform:rotate(-1.5deg)}
+.stat-card:nth-child(even){transform:rotate(1.5deg)}
+.stat-card:hover{transform:translate(6px,6px);box-shadow:0 0 0 var(--ink)}
+.stat-ico{width:56px;height:56px;border:var(--b);border-radius:12px;
+  display:grid;place-items:center;font-size:1.6rem;margin:0 auto 14px;box-shadow:var(--shadow-sm)}
+.stat-num{font-family:'Ranchers',cursive;font-size:3rem;line-height:1;color:var(--ink)}
+.stat-label{font-family:'Fredoka',sans-serif;font-weight:600;font-size:.95rem;
+  margin-top:6px;text-transform:uppercase;letter-spacing:.04em}
+</style>
+
+
 
 <!-- ============ CÓMO FUNCIONA ============ -->
-<section class="block bg-purple">
+<section class="block bg-purple" id="como-funciona">
   <div class="wrap">
     <span class="sticker kicker rot-l">🚀 Cómo funciona</span>
     <h2 class="sec-title">En 3 pasos sencillos</h2>
     <p class="sec-lead">Sin instalaciones, sin esperas. Tan fácil que empiezas el mismo día.</p>
-    <div class="steps reveal">
+    <div class="steps reveal-stagger">
       <div class="step"><span class="num">1</span><span class="pill">Paso 01</span><h3>Descarga</h3><p>Recibes el pack al instante en tu correo, justo después de la compra.</p></div>
       <div class="step"><span class="num">2</span><span class="pill">Paso 02</span><h3>Imprime</h3><p>Eliges las fichas que quieras y las imprimes en casa, o las usas en la tablet.</p></div>
       <div class="step"><span class="num">3</span><span class="pill">Paso 03</span><h3>Aprended juntos</h3><p>Aplicáis las actividades a vuestro ritmo, paso a paso y disfrutando del proceso.</p></div>
     </div>
-  </div>
-</section>
-
-<!-- ============ ÁREAS ============ -->
-<section class="block bg-coral">
-  <div class="wrap">
-    <span class="sticker kicker rot-r">🎯 Lo que trabajamos</span>
-    <h2 class="sec-title">Áreas del aprendizaje</h2>
-    <div class="areas reveal" style="margin-top:14px">
-      <div class="area"><div class="ico">💬</div><h3>Comunicación</h3></div>
-      <div class="area"><div class="ico">🧦</div><h3>Autonomía</h3></div>
-      <div class="area"><div class="ico">❤️</div><h3>Emociones</h3></div>
-      <div class="area"><div class="ico">🔎</div><h3>Atención</h3></div>
-      <div class="area"><div class="ico">🤝</div><h3>Conducta</h3></div>
-      <div class="area"><div class="ico">🧩</div><h3>Juego y lógica</h3></div>
+    <div style="text-align:center;margin-top:36px">
+      <a href="#oferta" class="btn btn-next">Conoce a la creadora <span class="arrow">↓</span></a>
     </div>
   </div>
 </section>
+
+
+
+<style>
+/* resumen de inversión */
+.resumen-list{list-style:none;display:flex;flex-direction:column;gap:0;margin-bottom:0}
+.resumen-item{display:flex;align-items:center;gap:10px;padding:12px 0;
+  border-bottom:2px dashed rgba(24,19,33,.12);font-weight:700;font-size:.95rem}
+.resumen-item:last-child{border-bottom:none}
+.r-ico{font-size:1.1rem;flex-shrink:0}
+.r-name{flex:1}
+.r-price{white-space:nowrap;display:flex;align-items:center;gap:6px;font-family:'Fredoka',sans-serif}
+.r-price s{opacity:.45;font-size:.9rem}
+.resumen-main .r-name{font-weight:800}
+.resumen-bono .r-name{color:#555}
+.gratis-tag{background:var(--mint);color:var(--ink);font-size:.7rem;font-weight:800;
+  padding:2px 7px;border:2px solid var(--ink);border-radius:6px;text-transform:uppercase;letter-spacing:.04em}
+.resumen-total{display:flex;justify-content:space-between;align-items:center;
+  background:var(--cream);border:var(--b);border-radius:10px;padding:12px 16px;
+  margin:16px 0;font-weight:800;font-size:1rem}
+
+.bonos-grid{display:grid;gap:22px;grid-template-columns:1fr;margin-top:8px}
+@media(min-width:720px){.bonos-grid{grid-template-columns:repeat(3,1fr)}}
+.bono-card{position:relative;background:#fff;border:var(--b);border-radius:18px;
+  padding:28px 22px 22px;box-shadow:var(--shadow);text-align:center}
+.bono-card:nth-child(odd){transform:rotate(-1deg)}
+.bono-card:nth-child(even){transform:rotate(1deg)}
+.bono-badge{position:absolute;top:-14px;right:16px;background:var(--coral);color:#fff;
+  font-family:'Fredoka',sans-serif;font-weight:700;font-size:.78rem;
+  padding:4px 12px;border:var(--b);border-radius:8px;box-shadow:var(--shadow-sm);
+  text-transform:uppercase;letter-spacing:.04em}
+.bono-ico{width:72px;height:72px;border:var(--b);border-radius:16px;
+  display:grid;place-items:center;font-size:2.2rem;margin:0 auto 16px;box-shadow:var(--shadow-sm)}
+.bono-title{font-family:'Fredoka',sans-serif;font-size:1.35rem;margin-bottom:10px}
+.bono-desc{font-size:.92rem;font-weight:600;color:#444;line-height:1.5;margin-bottom:18px}
+.bono-free{background:var(--mint);border:var(--b);border-radius:10px;
+  font-family:'Fredoka',sans-serif;font-weight:700;font-size:1rem;
+  padding:10px;text-transform:uppercase;letter-spacing:.06em;box-shadow:var(--shadow-sm)}
+</style>
 
 <!-- ============ OFERTA ============ -->
 <section class="block bg-yellow" id="oferta">
@@ -443,21 +586,112 @@ footer{background:var(--ink);color:#c9bfe0;padding:48px 0 30px;font-size:.85rem;
     <span class="sticker kicker rot-l">🎁 Tu pack hoy</span>
     <h2 class="sec-title">Empieza por menos de un café al día… de un solo día</h2>
     <div class="offer-box reveal">
-      <div class="offer-top"><h3>Pack Aprende en Casa</h3><p style="color:#fff;opacity:.85;margin-top:4px;font-weight:700">Acceso completo + futuras actualizaciones</p></div>
-      <div class="offer-body">
-        <ul class="stack">
-          <li>+150 fichas y actividades imprimibles <span class="v">29 €</span></li>
-          <li>Rutinas visuales y pictogramas <span class="v">15 €</span></li>
-          <li>Juegos de emociones y comunicación <span class="v">12 €</span></li>
-          <li>Guía paso a paso para familias <span class="v">14 €</span></li>
-          <li>Plantillas de seguimiento <span class="v">9 €</span></li>
-        </ul>
-        <div class="price-row">
-          <div class="old-price">Valor real: 79 €</div>
-          <div class="now-price">7,99<small> €</small></div>
+      <div class="offer-top" style="position:relative;overflow:visible">
+        <h3>Resumen de tu inversión</h3>
+        <p style="color:#fff;opacity:.85;margin-top:4px;font-weight:700">Pack Aprende en Casa · Acceso completo</p>
+        <div style="position:absolute;bottom:-16px;left:50%;transform:translateX(-50%);
+          background:var(--coral);color:#fff;border:var(--b);border-radius:8px;
+          padding:5px 18px;font-family:'Fredoka',sans-serif;font-weight:700;font-size:.8rem;
+          text-transform:uppercase;letter-spacing:.08em;white-space:nowrap;box-shadow:var(--shadow-sm)">
+          🔥 Oferta por tiempo limitado
         </div>
-        <a href="#" class="btn coral js-checkout">Quiero mi pack ahora →</a>
-        <div class="guarantee"><span class="g-ico">🛡️</span><span><strong>Garantía de 7 días.</strong> Si no es para ti, escríbenos y te devolvemos el dinero. Sin preguntas.</span></div>
+      </div>
+      <div class="offer-body" style="padding-top:36px">
+
+        <!-- resumen items -->
+        <ul class="resumen-list">
+          <li class="resumen-item resumen-main">
+            <span class="r-ico">✅</span>
+            <span class="r-name">Pack Aprende en Casa (+250 páginas)</span>
+            <span class="r-price"><s>49 €</s></span>
+          </li>
+          <li class="resumen-item resumen-bono">
+            <span class="r-ico">🎁</span>
+            <span class="r-name">BONO 1: Guía de Pictogramas</span>
+            <span class="r-price"><s>9 €</s> <span class="gratis-tag">GRATIS</span></span>
+          </li>
+          <li class="resumen-item resumen-bono">
+            <span class="r-ico">🎁</span>
+            <span class="r-name">BONO 2: Planificador de Rutinas</span>
+            <span class="r-price"><s>12 €</s> <span class="gratis-tag">GRATIS</span></span>
+          </li>
+          <li class="resumen-item resumen-bono">
+            <span class="r-ico">🎁</span>
+            <span class="r-name">BONO 3: Tarjetas de Emociones</span>
+            <span class="r-price"><s>9 €</s> <span class="gratis-tag">GRATIS</span></span>
+          </li>
+        </ul>
+
+        <div class="resumen-total">
+          <span>Valor Total Real:</span>
+          <span style="font-family:'Ranchers',cursive;font-size:1.4rem">79 €</span>
+        </div>
+
+        <p style="text-align:center;font-family:'Fredoka',sans-serif;font-weight:700;
+          font-size:.85rem;text-transform:uppercase;letter-spacing:.06em;opacity:.7;margin:18px 0 4px">
+          Pero hoy te lo llevas todo por un pago único de:
+        </p>
+        <div class="price-row" style="margin:0 0 20px">
+          <div class="now-price">7,99<small> €</small></div>
+          <div style="font-size:.8rem;font-weight:700;opacity:.6;margin-top:4px">Precio con impuestos incluidos · Sin mensualidades</div>
+        </div>
+
+        <picture>
+          <source srcset="img/mockup.webp" type="image/webp">
+          <img src="img/mockup.png" alt="Pack Aprende en Casa" width="680" height="453" loading="lazy" style="width:100%;max-width:340px;height:auto;display:block;margin:0 auto 16px;border-radius:16px;filter:drop-shadow(0 6px 18px rgba(0,0,0,.15))">
+        </picture>
+        <a href="#" class="btn green js-checkout">Quiero mi pack ahora →</a>
+        <div class="guarantee"><span class="g-ico">🛡️</span><span><strong>Garantía de 7 días.</strong> Si no es para ti, escríbenos y te devolvemos el dinero. Sin dar explicaciones.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXPERTA ============ -->
+<style>
+.expert-wrap{display:grid;gap:36px;grid-template-columns:1fr;align-items:center}
+@media(min-width:720px){.expert-wrap{grid-template-columns:320px 1fr}}
+.expert-photo-box{position:relative;flex-shrink:0}
+.expert-photo{width:100%;max-width:300px;display:block;margin:0 auto;border:var(--b);border-radius:24px;box-shadow:var(--shadow);transform:rotate(-2deg)}
+.expert-badge{position:absolute;bottom:-16px;right:-10px;background:var(--yellow);border:var(--b);border-radius:12px;padding:8px 16px;font-family:'Fredoka',sans-serif;font-size:.95rem;font-weight:700;box-shadow:var(--shadow-sm);transform:rotate(3deg)}
+.expert-tag{display:inline-block;background:var(--coral);color:#fff;border:var(--b);border-radius:8px;padding:4px 14px;font-family:'Fredoka',sans-serif;font-size:.9rem;font-weight:700;margin-bottom:14px}
+.expert-name{font-family:'Ranchers',cursive;font-size:2.2rem;line-height:1.1;margin-bottom:4px}
+.expert-role{font-family:'Fredoka',sans-serif;font-size:1.1rem;color:#555;font-weight:600;margin-bottom:18px}
+.expert-quote{background:var(--yellow);border:var(--b);border-radius:14px;padding:16px 20px;font-style:italic;font-weight:700;font-size:1rem;margin-bottom:20px;position:relative}
+.expert-quote::before{content:'\201C';font-family:'Ranchers',cursive;font-size:3rem;line-height:0;vertical-align:-.6em;color:var(--ink);opacity:.2;margin-right:4px}
+.expert-bio{font-size:.95rem;font-weight:600;color:#333;line-height:1.7}
+.expert-creds{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.expert-cred{background:#fff;border:var(--b);border-radius:10px;padding:6px 14px;font-size:.85rem;font-weight:700;box-shadow:var(--shadow-sm)}
+</style>
+<section class="block bg-cream2">
+  <div class="wrap">
+    <span class="sticker kicker rot-l">👩‍🏫 Conoce a la creadora</span>
+    <h2 class="sec-title reveal">Quién hay detrás del método</h2>
+    <div class="expert-wrap">
+      <div class="expert-photo-box reveal-l">
+        <picture>
+          <source srcset="img/expert-img.webp" type="image/webp">
+          <img src="img/expert-img.png" alt="Elena Sánchez Romero" class="expert-photo" width="467" height="500" loading="lazy" style="height:auto">
+        </picture>
+        <div class="expert-badge">6 años trabajando con TEA</div>
+      </div>
+      <div class="reveal-r">
+        <div class="expert-tag">Maestra de Educación Especial</div>
+        <h3 class="expert-name">Elena Sánchez Romero</h3>
+        <p class="expert-role">Especialista en TEA · Logopeda certificada · Madre de Martín</p>
+        <div class="expert-quote">
+          «Cuando mi hijo Martín fue diagnosticado con TEA, busqué materiales en español que fueran útiles de verdad… y no los encontré. Así nació AprendeTEA.»
+        </div>
+        <p class="expert-bio">
+          Llevo más de seis años trabajando como maestra de apoyo en colegios de Madrid y como orientadora familiar. Soy logopeda y tengo formación especializada en Análisis Conductual Aplicado (ABA) y en el modelo TEACCH.<br><br>
+          Pero lo que de verdad cambió mi manera de crear materiales fue ser madre de Martín. Ver sus avances día a día, entender lo que le costaba y lo que le motivaba, me enseñó más que cualquier máster. AprendeTEA es el resultado de todo eso: años de práctica profesional + la perspectiva real de una familia como la tuya.
+        </p>
+        <div class="expert-creds">
+          <span class="expert-cred">🎓 Grado en Ed. Especial · UAM</span>
+          <span class="expert-cred">🗣️ Logopedia · UNED</span>
+          <span class="expert-cred">🧩 Certificación ABA</span>
+          <span class="expert-cred">📚 Modelo TEACCH</span>
+        </div>
       </div>
     </div>
   </div>
@@ -468,7 +702,7 @@ footer{background:var(--ink);color:#c9bfe0;padding:48px 0 30px;font-size:.85rem;
   <div class="wrap">
     <span class="sticker kicker rot-r">❓ Dudas frecuentes</span>
     <h2 class="sec-title">Preguntas frecuentes</h2>
-    <div class="faq-list reveal">
+    <div class="faq-list reveal-stagger">
       <details class="faq"><summary>¿Es material físico o digital? <span class="pm">+</span></summary><div class="ans">Es 100% digital. Lo descargas al instante y puedes imprimir las fichas tantas veces como quieras, o usarlas directamente en una tablet u ordenador.</div></details>
       <details class="faq"><summary>¿Cómo lo recibo después de comprar? <span class="pm">+</span></summary><div class="ans">Justo después del pago recibes un correo con el acceso inmediato a todo el pack. Sin esperas ni envíos.</div></details>
       <details class="faq"><summary>¿Necesito conocimientos previos? <span class="pm">+</span></summary><div class="ans">Para nada. Todo viene explicado paso a paso y en lenguaje claro. Está pensado precisamente para familias que quieren empezar sin ser especialistas.</div></details>
@@ -479,14 +713,6 @@ footer{background:var(--ink);color:#c9bfe0;padding:48px 0 30px;font-size:.85rem;
   </div>
 </section>
 
-<!-- ============ FINAL CTA ============ -->
-<section class="block final">
-  <div class="wrap">
-    <h2 class="sec-title display">Empieza hoy en casa</h2>
-    <p class="sub">Da el primer paso con un material claro, bonito y listo para usar. Tu acompañamiento empieza ahora.</p>
-    <a href="#oferta" class="btn yellow js-cta" style="font-size:1.2rem;padding:18px 32px">Conseguir el pack — 7,99 € →</a>
-  </div>
-</section>
 
 <!-- ============ FOOTER (compliance) ============ -->
 <footer>
@@ -511,20 +737,12 @@ footer{background:var(--ink);color:#c9bfe0;padding:48px 0 30px;font-size:.85rem;
   </div>
 </footer>
 
-<!-- ============ COOKIE BANNER (GDPR / España) ============ -->
-<div id="cookie">
-  <span>Usamos cookies propias y de terceros para medir y mejorar tu experiencia. Puedes aceptarlas o rechazar las no esenciales. Más info en nuestra <a href="/politica-de-cookies" style="text-decoration:underline">Política de Cookies</a>.</span>
-  <div class="cta-row">
-    <button id="ck-no">Solo esenciales</button>
-    <button id="ck-yes">Aceptar todo</button>
-  </div>
-</div>
 
 <script>
 /* ============================================================
    CONFIG — cambia solo esta línea con tu URL de GG Checkout
 ============================================================ */
-var CHECKOUT_URL = "https://SUSTITUYE-POR-TU-CHECKOUT-GGCHECKOUT.com";
+var CHECKOUT_URL = "https://pay.hotmart.com/U106278729W?checkoutMode=10";
 
 /* año footer */
 document.getElementById('yr').textContent = new Date().getFullYear();
@@ -552,17 +770,12 @@ try{ if(window.fbq) fbq('track','ViewContent',{content_name:'Pack Aprende en Cas
 
 /* ---- Reveal on scroll ---- */
 var io = new IntersectionObserver(function(entries){
-  entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target);} });
-},{threshold:.12});
-document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+  entries.forEach(function(en){
+    if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+  });
+},{threshold:.1});
+document.querySelectorAll('.reveal,.reveal-l,.reveal-r,.reveal-s,.reveal-stagger').forEach(function(el){ io.observe(el); });
 
-/* ---- Cookie banner ---- */
-(function(){
-  var c = document.getElementById('cookie');
-  if(!localStorage.getItem('ck_choice')){ setTimeout(function(){ c.classList.add('show'); }, 800); }
-  document.getElementById('ck-yes').onclick=function(){ localStorage.setItem('ck_choice','all'); c.classList.remove('show'); };
-  document.getElementById('ck-no').onclick=function(){ localStorage.setItem('ck_choice','essential'); c.classList.remove('show'); };
-})();
 </script>
 </body>
 </html>
